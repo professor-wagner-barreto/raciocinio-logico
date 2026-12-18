@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<title>Pip e o Desafio Lógico-Matemático · WBarreto</title>
+<meta name="description" content="Atividade de Raciocínio Lógico: jogo com 30 fases interativas sobre proposições, conectivos, negações, operações básicas, frações e decimais, com correção na hora.">
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--tx:#0f172a;--mu:#5b6474;--ac:#1d6fe0;--acs:#e8f0fd;--ok:#1f8a4c;--er:#c0392b;--bd:#e3e7ee;--dark:#0b0d12}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1218;--card:#181c25;--tx:#e8ebf2;--mu:#9aa3b5;--ac:#5b9bff;--acs:#1b2a4a;--ok:#5fd18a;--er:#ff7b6b;--bd:#2a3140}}
+:root[data-theme="dark"]{--bg:#0f1218;--card:#181c25;--tx:#e8ebf2;--mu:#9aa3b5;--ac:#5b9bff;--acs:#1b2a4a;--ok:#5fd18a;--er:#ff7b6b;--bd:#2a3140}
+*{box-sizing:border-box}html{color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom,0px)}
+.top{background:radial-gradient(900px 300px at 80% -40%,#1b2a4a 0%,transparent 60%),var(--dark);color:#fff;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top,0px))}
+.top .in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.top a{display:block;line-height:0}.top img{height:34px;width:auto}
+.top span{border-left:1px solid rgba(255,255,255,.25);padding-left:14px;font-size:.88rem;color:rgba(255,255,255,.78)}
+main{max-width:720px;margin:0 auto;padding:18px 16px 48px}
+h1{font-size:1.3rem;margin:0}.sub{color:var(--mu);font-size:.9rem;margin:2px 0 12px}
+.dots{display:flex;gap:3px;margin-bottom:10px}.dots i{flex:1;height:8px;border-radius:4px;background:var(--bd)}.dots i.d{background:var(--ok)}.dots i.c{background:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+.tag{display:inline-block;background:var(--acs);color:var(--ac);font-size:.78rem;font-weight:600;border-radius:99px;padding:2px 10px;margin-bottom:8px}
+.story{display:flex;gap:12px}.av{font-size:2.2rem;line-height:1}.story p{margin:0}
+.q{margin:14px 0;padding-top:12px;border-top:1px solid var(--bd)}.q p{margin:0 0 8px}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin:6px 0;cursor:pointer}
+.opt:hover{border-color:var(--ac)}.opt.sel{border-color:var(--ac);background:var(--acs);font-weight:600}
+.num,select{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--ac);background:var(--card);color:var(--tx)}.num{width:100%;max-width:240px}
+.mut{color:var(--mu);font-size:.85rem}.mk{margin-left:6px}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:var(--ac);color:#fff}.btn.g{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+.msg{border-radius:10px;padding:10px 12px;margin-top:12px;font-size:.95rem;background:var(--acs)}
+.msg.ok{background:color-mix(in srgb,var(--ok) 15%,var(--card));color:var(--ok)}.msg.er{background:color-mix(in srgb,var(--er) 14%,var(--card));color:var(--er)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}td{padding:6px 8px;border-bottom:1px solid var(--bd)}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.chip{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:7px 13px;margin:3px;cursor:pointer}.chip:hover{border-color:var(--ac)}.chip.sel{background:var(--ac);color:#fff;border-color:var(--ac)}
+.chip.ok,.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card));color:var(--tx);font-weight:600}.chip.no,.opt.no{border-color:var(--er);background:color-mix(in srgb,var(--er) 15%,var(--card));color:var(--tx)}
+.irow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;border:1px solid var(--bd);border-radius:10px;margin:6px 0}.irow.ok{border-color:var(--ok)}.irow.no{border-color:var(--er)}
+.tray{min-height:50px;border:2px dashed var(--bd);border-radius:10px;padding:6px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:6px 0}
+.bar{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}.cell{width:44px;height:44px;border:2px solid var(--ac);border-radius:8px;background:var(--card);cursor:pointer}.cell.sel{background:var(--ac)}.cell.hint{outline:3px solid var(--ok);outline-offset:1px}
+.dots i.x{background:var(--er)}button:disabled{opacity:.5;cursor:default}
+footer{border-top:1px solid var(--bd);padding:20px 16px;color:var(--mu);font-size:.85rem;background:var(--card)}
+footer .in{max-width:720px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+footer a{color:var(--ac)}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+<a href="../" title="Página inicial"><img src="img/logo-wbarreto-compacto-branco.svg" alt="WBarreto"></a>
+<span>Atividade de Raciocínio Lógico</span>
+</div></header>
+<main>
+<h1>🧮 Pip e o Desafio Lógico-Matemático</h1>
+<p class="sub">Módulo inicial · Raciocínio lógico-matemático · 30 fases · monte, organize, classifique e pinte · uma tentativa por fase</p>
+<div class="dots" id="dots"></div>
+<div class="row"><span class="mut">Ir para:</span><select id="jmp"></select></div><div class="mut" id="sc" style="margin-bottom:8px"></div>
+<div id="app"></div>
+</main>
+<footer><div class="in"><span>WBarreto · Raciocínio Lógico</span><a href="../">← Página inicial</a></div></footer>
+<script>
+const $=s=>$d.querySelector(s),$d=document;
+const pk=(t,o,a)=>({t,o,a}),nu=(t,n)=>({t,n});
+const CH=[
+{n:"Noções de lógica",s:"Pip assumiu o Setor de Verificação: só entra no relatório o que pode ser conferido como verdadeiro ou falso.",c:"Proposição é uma frase declarativa que pode ser julgada verdadeira (V) ou falsa (F).",
+ref:"<b>Proposição</b> = frase que afirma algo e pode ser julgada <b>V</b> ou <b>F</b> (nunca as duas).<br>• Perguntas, ordens e exclamações <b>não</b> são proposições.<br>• Frase com incógnita (x + 3 = 10) só tem valor lógico depois que x é definido.<br>• Teste rápido: dá para responder “é verdade?” ou “é mentira?”. Se sim, é proposição."},
+{n:"Quantificadores e conectivos",s:"No estoque e no atendimento, as regras usam “todo”, “algum”, “e” e “ou”. Um erro de leitura vira prejuízo.",c:"Quantificadores (todo, algum, nenhum) e conectivos (e, ou, se…então) definem quando uma frase é V ou F.",
+ref:"<b>Quantificadores:</b> <i>todo</i> (∀), <i>algum / existe</i> (∃ = pelo menos um), <i>nenhum</i>.<br>Um “todo” é derrubado por <b>um único</b> contraexemplo.<br><b>Conectivos:</b> <b>e</b> (∧) só é V se as duas partes forem V; <b>ou</b> (∨) é V se <b>pelo menos uma</b> for V; <b>se…então</b> (→); <b>se e somente se</b> (↔).<br>Tabela rápida: V e V = V; V e F = F; F e F = F | V ou F = V; F ou F = F."},
+{n:"Implicações, negações e equivalências",s:"A gerente deixa recados do tipo “se… então…”. Pip precisa saber quando uma promessa foi quebrada e como dizer a mesma coisa de outro jeito.",c:"“Se p então q” só falha quando p é V e q é F; negações e equivalências dizem a mesma coisa de outra forma.",
+ref:"<b>Se p então q</b> só é <b>falsa</b> quando p é V e q é F (prometeu e não cumpriu).<br><b>Negações:</b> ~(todo A é B) = algum A não é B · ~(algum A é B) = nenhum A é B · ~(p e q) = ~p ou ~q · ~(p ou q) = ~p e ~q · ~(p→q) = p e ~q.<br><b>Equivalências de p→q:</b> “se não q, então não p” (contrapositiva) e “não p ou q”. A recíproca (se q então p) <b>não</b> é equivalente."},
+{n:"Operações básicas",s:"Pip assumiu o caixa da loja: soma vendas, confere estoque, divide valores e dá troco. Atenção: aqui há pegadinhas, então leia o enunciado inteiro antes de calcular. Responda com números (pode usar vírgula ou ponto).",c:"Soma, subtração e divisão resolvem situações reais; a prova real confere o resultado.",
+ref:"<b>Soma e subtração:</b> alinhe unidades, dezenas e centenas; confira somando de volta.<br><b>Divisão:</b> dividendo ÷ divisor = quociente + resto. Prova real: quociente × divisor + resto = dividendo.<br><b>Ordem das contas:</b> parênteses → × e ÷ → + e −.<br><b>Dinheiro:</b> troco = valor pago − valor da compra. <b>Média</b> = soma ÷ quantidade de valores.<br><b>Pegadinhas comuns:</b> (1) nem todo número do enunciado entra na conta; (2) devolução e desconto subtraem; (3) se sobra resto e é preciso levar tudo, some 1 ao quociente; (4) na média, conte também os zeros; (5) o troco usa o total, incluindo taxas e embalagens."},
+{n:"Fração e decimal",s:"Na promoção da semana, os preços vêm em frações e decimais. Pip precisa converter e comparar.",c:"Fração e decimal são duas formas de escrever a mesma parte de um todo.",
+ref:"<b>Fração</b> = parte de um todo: numerador (partes tomadas) / denominador (partes iguais do todo).<br><b>Fração → decimal:</b> divida o numerador pelo denominador (1 ÷ 10 = 0,1).<br><b>Decimal → fração:</b> escreva sobre 10, 100…; depois simplifique (0,2 = 2/10 = 1/5).<br><b>“Fração de” um valor:</b> divida pelo denominador e multiplique pelo numerador (1/5 de 100 = 100 ÷ 5 = 20).<br>Para comparar frações, converta tudo para decimal."}
+];
+const VF=["Verdadeira","Falsa"],NT=[50,20,10,5,2,1,0.5,0.25];
+const cl=(t,b,it)=>({t,cl:b,it}),bd=(t,bl,sq)=>({t,bl,sq}),mn=(t,mn)=>({t,mn}),vs=(t,p,s)=>({t,vis:[p,s]});
+const PH=[[
+["Faça o teste: dá para responder “verdade” ou “mentira”? Perguntas, ordens e exclamações não passam. Toque na categoria de cada frase.",cl("Classifique cada frase:",["Proposição","Não é proposição"],[["Que horas são?",1],["Feche a porta.",1],["7 é maior que 3.",0],["Que dia lindo!",1]])],
+["Procure a frase que pergunta, ordena ou exclama. Essa não pode ser julgada V ou F.",pk("Qual destas frases NÃO é uma proposição?",["Curitiba fica no Paraná.","5 + 5 = 11.","Venha logo!","A água ferve a 100 °C ao nível do mar."],2)],
+["Faça a conta e compare com o que a frase afirma. Para “x + 3 = 10” sem saber x: dá para julgar? Teste x = 7 e x = 1.",cl("Qual o valor lógico de cada frase?",["Verdadeira","Falsa","Sem valor lógico"],[["2 + 2 = 5",1],["9 é ímpar",0],["x + 3 = 10 (sem dizer quanto vale x)",2]])],
+["Toda proposição é V ou F, sem meio-termo (princípio do terceiro excluído).",pk("Uma proposição que não é verdadeira é necessariamente:",["Falsa","Talvez verdadeira","Uma pergunta","Sem valor lógico"],0)],
+["Uma proposição afirma algo. Comece pelo sujeito (“O dobro”) e termine com o resultado.",bd("Monte uma proposição verdadeira com os blocos:",["12","é","de","O","6","dobro"],[[3,5,2,4,1,0]])],
+["Passe cada frase pelo teste: afirma algo verificável? Depois faça as contas para julgar V ou F.",cl("Classifique:",["Proposição","Não é proposição"],[["Programas de aprendizagem ajudam jovens a entrar no mercado de trabalho.",0],["Você já enviou seu currículo?",1],["10 − 4 = 6.",0],["Preencha o formulário.",1],["Todo número par é divisível por 2.",0]]),cl("Julgue as proposições:",VF,[["15 é múltiplo de 4",1],["O dobro de 6 é 12",0]])]
+],[
+["Um “todo” cai com um contraexemplo. Quem NÃO tem mais de 14? Atenção: 14 não é mais que 14.",cl("Regra: “Todo aprendiz do grupo tem mais de 14 anos.” Cada aprendiz abaixo derruba a regra?",["Derruba a regra","Não derruba"],[["Aprendiz com 14 anos",0],["Aprendiz com 20 anos",1],["Aprendiz com 16 anos",1],["Aprendiz com 15 anos",1]])],
+["Em lógica, “algum” significa pelo menos um (pode ser mais de um, pode ser todos).",pk("“Algum aprendiz é de Maringá” é verdadeira quando:",["Pelo menos um aprendiz é de Maringá","Todos são de Maringá","Exatamente um é de Maringá","Nenhum é de Maringá"],0)],
+["Com “e” as duas partes precisam ser V; com “ou” basta uma. “Não” inverte o valor.",cl("Sabendo que “chove” é V e “faz frio” é F, julgue:",VF,[["Hoje chove e faz frio",1],["Hoje chove ou faz frio",0],["Não faz frio",0]])],
+["Com “ou”, basta uma parte verdadeira. Julgue “7 é ímpar” e “7 é par” separadamente.",pk("A frase “7 é ímpar ou 7 é par” é:",VF,0)],
+["Para “nenhum” ser falso, precisa existir ao menos um caso. Procure a opção que garante esse caso.",pk("A frase “Nenhum cliente reclamou” é FALSA quando:",["Todos os clientes elogiaram","Existe ao menos um cliente que reclamou","Nenhum cliente respondeu","Metade dos clientes sumiu"],1)],
+["Resolva de dentro para fora: parênteses primeiro. “e” precisa das duas V; “ou” basta uma. Para um “todo”, procure contraexemplo; para “algum”, um exemplo.",cl("Sendo p: “3 < 5” (V), q: “4 é par” (V) e r: “9 é par” (F), julgue:",VF,[["(p e q) ou r",0],["p e r",1],["q ou r",0]]),cl("Julgue:",VF,[["Todo número primo é ímpar",1],["Algum múltiplo de 3 é par",0],["Nenhum número par é primo",1]])]
+],[
+["Pense numa promessa: “se chover, fecho a loja”. Ela é quebrada só quando a condição acontece e o resultado não.",pk("“Se chover, a loja fecha.” Essa frase é FALSA quando:",["Chove e a loja não fecha","Não chove e a loja fecha","Chove e a loja fecha","Não chove e a loja abre"],0)],
+["Negar um “todo” é dizer que existe uma exceção: “Algum… não…”.",bd("Monte a negação de “Todo aprendiz chegou no horário”:",["Nenhum","aprendiz","chegou no horário","Algum","não chegou no horário"],[[3,1,4]])],
+["Lei de De Morgan: ao negar um “e”, ele vira “ou” e cada parte é negada.",bd("Monte a negação de “Hoje é sexta e faz sol”:",["Hoje não é sexta","e","faz sol","ou","não faz sol"],[[0,3,4]])],
+["A contrapositiva inverte E nega: de “se A então B” sai “se não B então não A”.",bd("Monte a contrapositiva de “Se estudo, então passo”:",["Se passo","Se não passo","então estudo","então não estudo","e"],[[1,3]])],
+["Negar “algum” é dizer que não existe nenhum caso.",pk("A negação de “Algum produto está vencido” é:",["Nenhum produto está vencido","Todo produto está vencido","Algum produto não está vencido","Alguns produtos estão novos"],0)],
+["Negar “se p então q” dá “p e não q”. Para equivalências, teste a contrapositiva e “não p ou q”. O contrário de “todos” é “existe um que não”.",bd("Monte a negação de “Se o cliente paga, então sai com o produto”:",["O cliente paga","e","não sai com o produto","então","Se"],[[0,1,2]]),cl("Cada frase é equivalente a “Se treino, então melhoro”?",["Equivalente","Não equivalente"],[["Se não melhoro, então não treino",0],["Se melhoro, então treino",1],["Não treino ou melhoro",0],["Treino e não melhoro",1]]),pk("Para provar que “Todo estagiário é pontual” é FALSA, basta:",["Achar um estagiário atrasado","Ver que todos chegaram","Ver que nenhum veio","Ninguém avisar"],0)]
+],[
+["Leia tudo antes de calcular: nem todo número do enunciado entra na conta (o horário de abertura não é quantidade). Some o que entrou e subtraia o que saiu. Confira somando de volta.",nu("A loja abre às 8h. Pela manhã vendeu 125 camisetas e à tarde 78, mas 13 foram devolvidas. Quantas camisetas ficaram vendidas, no líquido?",190)],
+["Divida 100 por 12: dá 8 e sobram 4 pastéis. Esses 4 também precisam de uma caixa. Quando sobra resto e é preciso levar TUDO, a resposta é o quociente + 1.",nu("Pip precisa embalar 100 pastéis em caixas de 12. Quantas caixas, no mínimo, são necessárias para levar todos?",9)],
+["Refaça cada conta por outro caminho: some de volta, multiplique de volta ou use a prova real. Costuma haver erros por pouco (diferença de 10 ou de 1 unidade), que passam batido numa leitura rápida.",cl("Pip conferiu as contas do caixa, mas algumas estão erradas. Julgue cada uma:",VF,[["250 + 180 − 70 = 360",0],["96 ÷ 4 = 26",1],["340 − 167 = 183",1],["47 ÷ 5 dá 9 e sobram 2",0],["1.000 − 457 = 553",1]])],
+["Troco = valor pago − TOTAL da compra. O total inclui tudo que o cliente leva: produtos e embalagem. Some antes de subtrair. Depois monte o valor com notas e moedas.",mn("Cliente paga R$ 100 por uma compra de R$ 63,75 mais R$ 8,50 de embalagem. Monte o troco:",27.75)],
+["Operações têm prioridade: primeiro × e ÷ (da esquerda para a direita), depois + e −. Se você resolver tudo da esquerda para a direita, o resultado muda. Comece pelas multiplicações e divisões.",bd("Resolva 100 − 4 × 5 + 10 ÷ 2 seguindo a prioridade das operações (× e ÷ primeiro). Ordene os passos:",["Multiplicar: 4 × 5 = 20","Dividir: 10 ÷ 2 = 5","Subtrair: 100 − 20 = 80","Somar: 80 + 5 = 85"],[[0,1,2,3],[1,0,2,3]])],
+["Primeiro descubra o que cada situação pede: juntar (soma), tirar ou comparar (subtração), repartir ou ver quantos cabem (divisão). Na média, conte TODOS os valores, inclusive o zero. No desconto, subtraia antes de dividir em parcelas. Na prova real: quociente × divisor + resto = dividendo.",cl("Qual operação resolve cada situação?",["Soma","Subtração","Divisão"],[["Quantos ônibus de 40 lugares para levar 120 aprendizes?",2],["Quanto falta para a meta de R$ 500, se já foram vendidos R$ 320?",1],["Total arrecadado em 3 semanas: R$ 45, R$ 60 e R$ 55",0],["Qual a diferença de preço entre dois produtos?",1]]),nu("Um produto custa R$ 80. Pip dá R$ 10 de desconto e divide o valor restante em 4 parcelas iguais. Quanto vale cada parcela (R$)?",17.5),nu("Três turnos: 120 e 90 atendimentos, e um turno em que a loja ficou fechada (0 atendimento). Qual a média por turno, contando os três?",70),bd("Ordene a prova real da divisão 47 ÷ 5:",["Somar o resto: 45 + 2 = 47","Dividir: 47 ÷ 5 = 9, resto 2","Multiplicar: 9 × 5 = 45"],[[1,2,0]])]
+],[
+["Fração é divisão: 1 ÷ 2. Em décimos, quantas partes de 10 formam essa fração? Toque nas partes para pintar.",vs("Pinte 0,5 da barra (10 partes iguais):",10,5)],
+["Divida 3 por 4. Dica: 1/4 vale 0,25; 3/4 é três vezes isso.",nu("Escreva 3/4 em decimal.",0.75)],
+["Escreva o decimal em décimos ou centésimos e simplifique: 0,2 = 2/10 = 1/5. Para 0,25 pense em 25/100.",cl("Ligue cada decimal à sua fração:",["1/2","1/4","1/5"],[["0,25",1],["0,2",2],["0,5",0]])],
+["“1/5 de” significa dividir por 5. Divida R$ 200 em 5 partes iguais.",nu("Quanto é 1/5 de R$ 200?",40)],
+["Converta cada um para decimal (2 ÷ 5; 3 ÷ 10) e compare os decimais. Toque na ordem do menor para o maior.",bd("Ordene do MENOR para o MAIOR:",["2/5","0,5","3/10"],[[2,0,1]])],
+["(a) Some em fração: (1+1)/4. (b) O todo são 8 fatias: o que sobrou é 8 − 3. (c) Divida 150 por 5.",vs("1/4 + 1/4: pinte o resultado numa barra de 4 partes:",4,2),vs("Uma pizza tem 8 fatias e Pip comeu 3. Pinte a fração que SOBROU:",8,5),nu("Desconto de 1/5 sobre um produto de R$ 150. Quantos reais de desconto?",30)]
+]];
+PH.forEach((p,k)=>CH[k].ph=p);
+let i=0,A=[],ord=[],lock=0,res={};
+const num=s=>parseFloat(String(s).replace(/[^\d,.-]/g,"").replace(",",".")),f=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const QS=n=>CH[Math.floor(n/6)].ph[n%6].slice(1),TOT=PH.reduce((a,c)=>a+c.reduce((b,p)=>b+p.length-1,0),0);
+const okc=()=>Object.values(res).reduce((a,r)=>a+r.filter(Boolean).length,0),ans=()=>Object.values(res).reduce((a,r)=>a+r.length,0);
+function dots(){$("#dots").innerHTML=Array.from({length:30},(_,k)=>`<i class="${res[k]?(res[k].every(Boolean)?"d":"x"):k==i?"c":""}"></i>`).join("");$("#sc").innerHTML=`⭐ Acertos: <b>${okc()}</b> de ${ans()} respondidas (total do jogo: ${TOT})`}
+function go(k){i=k;draw();scrollTo(0,0)}
+function paint(k){const q=QS(i)[k],a=A[k];let h="";
+ if(q.cl)h=q.it.map((x,j)=>`<div class="irow"><span>${x[0]}</span><span>${q.cl.map((b,m)=>`<button class="chip${a[j]===m?" sel":""}" data-k="${k}" data-j="${j}" data-m="${m}">${b}</button>`).join("")}</span></div>`).join("");
+ else if(q.bl)h=`<div class="tray">${a.map((x,p)=>`<button class="chip sel" data-k="${k}" data-r="${p}">${q.bl[x]}</button>`).join("")||'<span class="mut">Toque nos blocos abaixo para montar…</span>'}</div><div>${ord[k].filter(x=>!a.includes(x)).map(x=>`<button class="chip" data-k="${k}" data-a="${x}">${q.bl[x]}</button>`).join("")}</div>`;
+ else if(q.mn)h=`<div class="mut">Toque nas notas e moedas quantas vezes precisar: os valores se somam (ex.: R$ 5 + R$ 1 + R$ 1 = R$ 7). Você pode repetir a mesma nota.</div><div class="tray">${a.length?`<span>${a.map(x=>f(x)).join(" + ")} =</span> `:""}<b>${f(a.reduce((s,x)=>s+x,0))}</b></div><div>${NT.map(v=>`<button class="chip" data-k="${k}" data-v="${v}">${f(v)}</button>`).join("")}<button class="chip" data-k="${k}" data-v="-1">↩ desfazer</button><button class="chip" data-k="${k}" data-v="0">↺ limpar</button></div>`;
+ else if(q.vis)h=`<div class="bar">${Array.from({length:q.vis[0]},(_,c)=>`<button class="cell${a.includes(c)?" sel":""}" data-k="${k}" data-c="${c}"></button>`).join("")}</div><div class="mut">Partes pintadas: ${a.length} de ${q.vis[0]}</div>`;
+ else if(q.o)h=ord[k].map(j=>`<button class="opt${a===j?" sel":""}" data-k="${k}" data-o="${j}">${q.o[j]}</button>`).join("");
+ else h=`<input class="num" data-k="${k}" inputmode="decimal" placeholder="Sua resposta" autocomplete="off">`;
+ $("#b"+k).innerHTML=h}
+function draw(){
+ if(i>=30)return fin();
+ const ci=Math.floor(i/6),pi=i%6,C=CH[ci],P=C.ph[pi],qs=P.slice(1);lock=0;$("#jmp").value=ci*6;dots();
+ const hd=`<span class="tag">Cap. ${ci+1} · ${C.n} — ${pi<5?"Fase "+(pi+1)+"/5":"Desafio final"} · ${i+1}/30</span><div class="story"><div class="av">🤖</div><p>${C.s}</p></div>`;
+ if(res[i]){$("#app").innerHTML=`<div class="card">${hd}<div class="msg">Fase já respondida: <b>${res[i].filter(Boolean).length}/${qs.length}</b> acertos. Não é possível refazer.</div><div class="act"><button class="btn" id="nx">Próxima fase →</button></div></div>`;$("#nx").onclick=()=>go(i+1);return}
+ A=qs.map(q=>q.cl?q.it.map(()=>null):q.bl||q.mn||q.vis?[]:q.o?null:"");
+ ord=qs.map(q=>{const r=[...(q.o||q.bl||[]).keys()];if(r.length>2)r.sort(()=>Math.random()-.5);return r});
+ $("#app").innerHTML=`<div class="card">${hd}${qs.map((q,k)=>`<div class="q"><p><b>${qs.length>1?k+1+". ":""}</b>${q.t}<span class="mk" id="mk${k}"></span></p><div id="b${k}"></div></div>`).join("")}<div class="act"><button class="btn" id="ck">Verificar (uma tentativa)</button><button class="btn g" id="hn">💡 Dica</button></div><div id="fb"></div></div>`;
+ qs.forEach((q,k)=>paint(k));$("#ck").onclick=check;
+ $("#hn").onclick=()=>{$("#fb").innerHTML=`<div class="msg"><b>💡 Dica do capítulo</b><br>${C.ref}<br><br><b>Como pensar neste exercício:</b> ${P[0]}</div>`}}
+function reveal(q,k,ok){paint(k);const b=$("#b"+k),a=A[k],add=h=>b.insertAdjacentHTML("beforeend",`<div class="msg ok" style="font-size:1rem">✅ ${h}</div>`);
+ if(q.o){if(!ok)add("Resposta correta: <b>"+q.o[q.a]+"</b>");b.querySelectorAll(".opt").forEach(n=>{const j=+n.dataset.o;n.classList.toggle("ok",j==q.a);n.classList.toggle("no",j==a&&j!=q.a)})}
+ else if(q.cl)b.querySelectorAll(".irow").forEach((row,j)=>{row.classList.add(a[j]===q.it[j][1]?"ok":"no");row.querySelectorAll(".chip").forEach((c,m)=>{c.classList.remove("sel");if(m==q.it[j][1])c.classList.add("ok");else if(m==a[j])c.classList.add("no")})});
+ else if(q.bl){if(!ok)add("Resposta correta, na ordem: <b>"+q.sq[0].map(x=>q.bl[x]).join(" ")+"</b>")}
+ else if(q.mn){if(!ok)add("Resposta correta: <b>"+f(q.mn)+"</b>")}
+ else if(q.vis){if(!ok){b.querySelectorAll(".cell").forEach((c,x)=>c.classList.toggle("hint",x<q.vis[1]));add(`Resposta correta: <b>${q.vis[1]} de ${q.vis[0]}</b> partes pintadas`)}}
+ else if(!ok)add("Resposta correta: <b>"+String(q.n).replace(".",",")+"</b>")}
+function check(){
+ if(lock)return;lock=1;const qs=QS(i),C=CH[Math.floor(i/6)];
+ const r=qs.map((q,k)=>{const a=A[k];return q.cl?q.it.every((x,j)=>a[j]===x[1]):q.bl?q.sq.some(s=>s.join()==a.join()):q.mn?Math.round(a.reduce((s,x)=>s+x,0)*100)==Math.round(q.mn*100):q.vis?a.length==q.vis[1]:q.o?a===q.a:Math.abs(num(a)-q.n)<1e-9});
+ res[i]=r;dots();qs.forEach((q,k)=>{reveal(q,k,r[k]);$("#mk"+k).textContent=r[k]?"✅":"❌"});
+ $("#ck").disabled=1;$("#hn").disabled=1;const n=r.filter(Boolean).length;
+ $("#fb").innerHTML=`<div class="msg ${n==r.length?"ok":"er"}">${n==r.length?"✅ Tudo certo!":`Você acertou ${n} de ${r.length}. As respostas corretas estão destacadas, e esta fase não pode ser refeita.`} ${C.c}${n<r.length?`<br><br><b>💡 Como pensar:</b> ${CH[Math.floor(i/6)].ph[i%6][0]}`:""}</div><div class="act"><button class="btn" id="nx">${i==29?"Ver pontuação final":"Próxima fase →"}</button></div>`;
+ $("#nx").onclick=()=>go(i+1)}
+function fin(){dots();const ok=okc(),pc=Math.round(ok/TOT*100),sk=30-Object.keys(res).length,
+ rv=Object.keys(res).filter(k=>res[k].some(x=>!x)).map(k=>`Cap. ${Math.floor(k/6)+1}, ${k%6<5?"fase "+(k%6+1):"desafio"}`),
+ md=pc>=90?"🏆 Mestre da Lógica":pc>=70?"🥈 Muito bem":pc>=50?"🥉 Bom caminho":"📘 Vale revisar os capítulos";
+ $("#app").innerHTML=`<div class="card"><span class="tag">Fim da jornada</span><div class="story"><div class="av">🎉</div><p><b>Pontuação final: ${ok} de ${TOT} acertos (${pc}%)</b><br>${md}</p></div><table>${CH.map((c,n)=>{const r=[0,1,2,3,4,5].flatMap(p=>res[n*6+p]||[]);return`<tr><td><b>${n+1}. ${c.n}</b></td><td>${r.filter(Boolean).length}/${c.ph.reduce((b,p)=>b+p.length-1,0)} acertos</td></tr>`}).join("")}</table>
+ <div class="msg">${sk?`Fases puladas: ${sk} (contam como zero). `:""}${rv.length?"Para revisar: "+rv.join("; ")+".":"Nenhuma questão errada nas fases respondidas."}</div><div class="act"><button class="btn g" id="rs">↺ Jogar de novo</button></div></div>`;
+ $("#rs").onclick=()=>{res={};go(0)}}
+$d.addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b||lock)return;const k=+b.dataset.k,d=b.dataset,a=A[k];
+ if(d.o!==undefined)A[k]=+d.o;else if(d.m!==undefined)a[+d.j]=+d.m;else if(d.a!==undefined)a.push(+d.a);else if(d.r!==undefined)a.splice(+d.r,1);
+ else if(d.v!==undefined){if(d.v==="-1")a.pop();else if(+d.v)a.push(+d.v);else a.length=0}else if(d.c!==undefined){const x=a.indexOf(+d.c);x<0?a.push(+d.c):a.splice(x,1)}else return;
+ paint(k)});
+$d.addEventListener("input",e=>{if(e.target.classList.contains("num"))A[+e.target.dataset.k]=e.target.value});
+$("#jmp").innerHTML=CH.map((c,k)=>`<option value="${k*6}">Cap. ${k+1} · ${c.n}</option>`).join("");
+$("#jmp").onchange=e=>go(+e.target.value);
+draw();
+</script>
+</body>
+</html>
