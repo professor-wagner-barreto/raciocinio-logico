@@ -163,7 +163,7 @@ function paint(k){const q=QS(i)[k],a=A[k];let h="";
 function draw(){
  if(i>=30)return fin();
  const ci=Math.floor(i/6),pi=i%6,C=CH[ci],P=C.ph[pi],qs=P.slice(1);lock=0;$("#jmp").value=ci*6;dots();
- const hd=`<span class="tag">Cap. ${ci+1} · ${C.n} — ${pi<5?"Fase "+(pi+1)+"/5":"Desafio final"} · ${i+1}/30</span><div class="story"><div class="av">🤖</div><p>${C.s}</p></div><button class="btn th" id="te" aria-expanded="false" aria-controls="tx">📖 Teoria</button><div class="msg teo" id="tx" hidden><h2>${TE[ci][pi][0]}</h2>${TE[ci][pi][1]}</div>`,
+ const hd=`<span class="tag">Cap. ${ci+1} · ${C.n} — ${pi<5?"Fase "+(pi+1)+"/5":"Desafio final"} · ${i+1}/30</span><div class="story"><div class="av">🤖</div><p>${C.s}</p></div><button class="btn th" id="te" aria-expanded="true" aria-controls="tx">📖 Teoria</button><div class="msg teo" id="tx"><h2>${TE[ci][pi][0]}</h2>${TE[ci][pi][1]}</div>`,
   bt=()=>{$("#te").onclick=()=>{const x=$("#tx");x.hidden=!x.hidden;$("#te").setAttribute("aria-expanded",!x.hidden)}};
  if(res[i]){$("#app").innerHTML=`<div class="card">${hd}<div class="msg">Fase já respondida: <b>${res[i].filter(Boolean).length}/${qs.length}</b> acertos. Não é possível refazer.</div><div class="act"><button class="btn" id="nx">Próxima fase →</button></div></div>`;$("#nx").onclick=()=>go(i+1);bt();return}
  A=qs.map(q=>q.cl?q.it.map(()=>null):q.bl||q.mn||q.vis?[]:q.o?null:"");
