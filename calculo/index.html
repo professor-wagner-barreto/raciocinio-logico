@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<title>Cálculo Escondido · WBarreto</title>
+<meta name="description" content="Jogo de raciocínio lógico: descubra a conta escondida a partir do resultado, com pistas de cores. Níveis fácil, normal e difícil.">
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--tx:#0f172a;--mu:#5b6474;--ac:#1d6fe0;--bd:#cbd3e0;--key:#dbe2ee;--hl:#ffe45c;--er:#b3261e;--dark:#0b0d12;--g:#15803d;--y:#e3b341;--x:#64708a}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1218;--card:#181c25;--tx:#e8ebf2;--mu:#9aa3b5;--ac:#7db0ff;--bd:#3a4357;--key:#2c3446;--er:#ff8a7c;--x:#4d5870}}
+*{box-sizing:border-box}html{color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.top{background:radial-gradient(900px 300px at 80% -40%,#1b2a4a 0%,transparent 60%),var(--dark);color:#fff;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top,0px))}
+.top .in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.top a{display:block;line-height:0}.top img{height:34px;width:auto}
+.top span{border-left:1px solid rgba(255,255,255,.25);padding-left:14px;font-size:.88rem;color:rgba(255,255,255,.78)}
+.top .back{margin-left:auto;font-size:.88rem;line-height:1.4;color:rgba(255,255,255,.85);text-decoration:none;white-space:nowrap}.top .back:hover{text-decoration:underline}
+main{max-width:520px;margin:0 auto;padding:14px 10px 40px;text-align:center}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+h1{font-size:1.25rem;margin:0 0 6px}
+.lv{display:inline-flex;gap:4px;margin-bottom:8px}
+.lv button{border:0;background:none;border-radius:8px;padding:7px 16px;font-weight:700;color:var(--mu)}
+.lv button[aria-pressed="true"]{background:var(--tx);color:var(--bg)}
+.goal{font-size:1.12rem;margin:0 0 10px}.goal b{background:var(--hl);color:#0f172a;border-radius:4px;padding:1px 6px;white-space:nowrap}
+.grid{display:grid;gap:4px;margin:0 auto}
+.line{display:grid;gap:4px;grid-template-columns:repeat(var(--n),1fr)}
+.t{height:42px;border:2px solid var(--bd);border-radius:5px;background:var(--card);display:grid;place-items:center;font-size:1.25rem;font-weight:700}
+.t.on{border-color:var(--ac)}
+.g,.x{color:#fff!important}.y{color:#0f172a!important}.g,.y,.x{border-color:transparent!important}.g{background:var(--g)!important}.y{background:var(--y)!important}.x{background:var(--x)!important}
+.msg{min-height:3em;margin:8px 0;display:grid;place-items:center;font-size:.98rem}.msg.er{color:var(--er);font-weight:600}.msg.ok{color:var(--g);font-weight:600}
+@media (prefers-color-scheme:dark){.msg.ok{color:#5fd18a}}
+.kb{display:flex;justify-content:center;gap:4px;margin-bottom:4px}
+.k{border:0;border-radius:6px;background:var(--key);font-weight:700;font-size:1.15rem;height:50px;flex:1 1 0;min-width:0;padding:0;max-width:46px}
+.k.w{flex:2.2 1 0;max-width:104px;font-size:1rem}
+.k:disabled{opacity:.55;cursor:default}
+.again{border:0;border-radius:10px;background:#1d6fe0;color:#fff;font-weight:600;padding:10px 18px;margin:0 4px 10px}
+.how{text-align:left;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-top:20px}
+.how h2{font-size:1.05rem;margin:0 0 8px}.how p{margin:0 0 10px}.how p:last-child{margin:0}
+.how ul{list-style:none;margin:0 0 10px;padding:0}.how li{display:flex;gap:10px;align-items:center;margin:6px 0}
+.how .t{flex:none;width:38px;height:34px;font-size:1.05rem}
+footer{border-top:1px solid var(--bd);padding:20px 16px;color:var(--mu);font-size:.85rem;background:var(--card)}
+footer .in{max-width:720px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}footer a{color:var(--ac)}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+<a href="../" title="Jogos de lógica"><img src="../img/logo-wbarreto-compacto-branco.svg" alt="WBarreto"></a>
+<span>Raciocínio Lógico</span><a class="back" href="../">← Jogos</a>
+</div></header>
+<main>
+<h1>Cálculo Escondido</h1>
+<div class="lv" id="lv" role="group" aria-label="Nível"></div>
+<p class="goal">Encontre o cálculo escondido <b id="goal"></b></p>
+<div class="grid" id="grid"></div>
+<div class="msg" id="msg" role="status"></div>
+<div id="end"></div>
+<div id="kb"></div>
+<section class="how">
+<h2>Como jogar</h2>
+<p>Monte uma conta que dê o resultado pedido, usando todos os espaços, e aperte <b>Enter</b>. Você tem 6 tentativas. As cores mostram o quanto você chegou perto:</p>
+<ul>
+<li><span class="t g">7</span><span><b>Verde:</b> está na conta e no lugar certo.</span></li>
+<li><span class="t y">2</span><span><b>Amarelo:</b> está na conta, mas em outro lugar.</span></li>
+<li><span class="t x">5</span><span><b>Cinza:</b> não está na conta, ou já apareceu todas as vezes que devia.</span></li>
+</ul>
+<p>O sinal <b>*</b> é vezes e o <b>/</b> é dividir, como nas planilhas. Vezes e dividir são feitos antes de mais e menos: 2 + 3 * 4 dá 14, não 20.</p>
+<p>Um número pode se repetir. Se a conta não der o resultado pedido, o jogo avisa e você não perde a tentativa.</p>
+</section>
+</main>
+<footer><div class="in"><span>WBarreto · Raciocínio Lógico<br><small>Prof. Wagner Barreto, mestre em Propriedade Intelectual e Transferência de Tecnologia para a Inovação<br>Contato: <a href="tel:+5544999782969">(44) 99978-2969</a></small></span><span><a href="../">← Jogos de lógica</a> · <a href="../../">Página inicial</a></span></div></footer>
+<script>
+// Desafios fixos: um por nível. A conta fica codificada só para não aparecer a quem abre o código; não é segurança.
+const NIVEIS=[
+{nome:"Fácil",total:64,c:"ZHpKQEQ="},
+{nome:"Normal",total:48,c:"bmhWX0NQ"},
+{nome:"Difícil",total:59,c:"b3ZORFlcXlo="}
+].map(n=>({...n,conta:[...atob(n.c)].map((c,i)=>String.fromCharCode(c.charCodeAt(0)^"WBarreto".charCodeAt(i%8))).join("")}));
+const MAX=6,SALVO="calculo-escondido",$=id=>document.getElementById(id);
+const NOME={"+":"mais","-":"menos","*":"vezes","/":"dividir"},COR={g:"lugar certo",y:"em outro lugar",x:"não está"};
+let nivel=0,jogos=NIVEIS.map(()=>({tent:[],atual:"",nota:""}));
+
+// Separa a conta em parcelas: [{sinal, fatores:[[operador, número]]}]. Devolve null se estiver mal escrita.
+function parcelas(s){
+  if(!/^\d+([-+*/]\d+)+$/.test(s)||/(^|\D)0\d/.test(s))return null;
+  const r=[];
+  for(const [,op,n] of s.matchAll(/([-+*/]?)(\d+)/g)){
+    if(op==="*"||op==="/")r.at(-1).fatores.push([op,+n]);
+    else r.push({sinal:op||"+",fatores:[["*",+n]]});
+  }
+  return r;
+}
+const valor=ps=>ps.reduce((t,p)=>{const v=p.fatores.reduce((a,[o,n])=>o==="*"?a*n:a/n,1);return p.sinal==="+"?t+v:t-v},0);
+// Mesma conta em outra ordem (35+20 e 20+35) gera o mesmo texto.
+const forma=s=>parcelas(s).map(p=>p.sinal+p.fatores.map(f=>f.join("")).sort().join("")).sort().join("");
+function cores(t,conta){
+  const r=Array(t.length).fill("x"),sobra={};
+  [...conta].forEach((c,i)=>{if(t[i]===c)r[i]="g";else sobra[c]=(sobra[c]||0)+1});
+  [...t].forEach((c,i)=>{if(r[i]!=="g"&&sobra[c]>0){r[i]="y";sobra[c]--}});
+  return r;
+}
+const ganhou=j=>j.tent.at(-1)===NIVEIS[nivel].conta,fim=j=>ganhou(j)||j.tent.length>=MAX;
+const br=v=>v.toLocaleString("pt-BR",{maximumFractionDigits:2});
+
+function aviso(t,tipo=""){$("msg").textContent=t;$("msg").className="msg "+tipo}
+function salvar(){try{sessionStorage.setItem(SALVO,JSON.stringify({nivel,jogos}))}catch{}}
+function carregar(){
+  try{
+    const s=JSON.parse(sessionStorage.getItem(SALVO));
+    if(s&&s.jogos.length===NIVEIS.length&&s.jogos.every((j,i)=>j.tent.length<=MAX&&j.tent.every(t=>t.length===NIVEIS[i].conta.length))){nivel=s.nivel;jogos=s.jogos}
+  }catch{}
+}
+function tecla(k){
+  const j=jogos[nivel],n=NIVEIS[nivel];
+  if(fim(j))return;
+  if(k==="Enter")return enviar(j,n);
+  if(k==="Apagar")j.atual=j.atual.slice(0,-1);
+  else if(j.atual.length<n.conta.length)j.atual+=k;
+  aviso("");desenhar();
+}
+function enviar(j,n){
+  const t=j.atual,falta=n.conta.length-t.length;
+  if(falta)return aviso(falta===1?"Falta preencher 1 espaço.":`Faltam preencher ${falta} espaços.`,"er");
+  const ps=parcelas(t);
+  if(!ps)return aviso(/^\d+$/.test(t)?"Falta um sinal de conta: +, -, * ou /.":/(^|\D)0\d/.test(t)?"Um número não pode começar com zero.":"Todo sinal precisa de um número antes e outro depois.","er");
+  const v=valor(ps);
+  if(!Number.isFinite(v))return aviso("Não dá para dividir por zero.","er");
+  if(Math.abs(v-n.total)>1e-9)return aviso(`Essa conta dá ${br(v)}, e precisa dar ${n.total}.`,"er");
+  if(j.tent.includes(t))return aviso("Você já tentou essa conta.","er");
+  j.nota="";
+  if(t!==n.conta&&forma(t)===forma(n.conta)){j.nota=`Você escreveu ${t}: é a mesma conta em outra ordem, então vale. `;j.tent.push(n.conta)}
+  else j.tent.push(t);
+  j.atual="";salvar();desenhar();resultado();
+}
+function resultado(){
+  const j=jogos[nivel],q=j.tent.length;
+  if(ganhou(j))aviso(`${j.nota}Você descobriu a conta em ${q} ${q===1?"tentativa":"tentativas"}!`,"ok");
+  else if(fim(j))aviso("Acabaram as 6 tentativas. Olhe as pistas acima e tente de novo.","er");
+  else aviso(q?`Tentativa ${q} de ${MAX} usada.`:"");
+}
+function botao(txt,f,cls){const b=document.createElement("button");b.type="button";b.textContent=txt;b.className=cls||"";b.onclick=e=>{f();if(e.detail)b.blur()};return b}
+function desenhar(){
+  const j=jogos[nivel],n=NIVEIS[nivel],N=n.conta.length,estado={},acabou=fim(j);
+  [...$("lv").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===nivel));
+  $("goal").textContent="que é igual a "+n.total;
+  $("grid").style.cssText=`--n:${N};max-width:${N*60}px`;
+  $("grid").replaceChildren(...Array.from({length:MAX},(_,l)=>{
+    const linha=document.createElement("div");linha.className="line";linha.setAttribute("role","img");
+    const feita=l<j.tent.length,txt=feita?j.tent[l]:l===j.tent.length?j.atual:"",cs=feita?cores(txt,n.conta):[];
+    linha.setAttribute("aria-label",`Tentativa ${l+1}: `+(txt?[...txt].map((c,i)=>(NOME[c]||c)+(feita?" "+COR[cs[i]]:"")).join(", "):"vazia"));
+    for(let i=0;i<N;i++){
+      const d=document.createElement("div");d.className="t "+(cs[i]||(!acabou&&l===j.tent.length&&i===txt.length?"on":""));d.textContent=txt[i]||"";linha.append(d);
+      if(feita){const c=txt[i];if(!estado[c]||"xyg".indexOf(cs[i])>"xyg".indexOf(estado[c]))estado[c]=cs[i]}
+    }
+    return linha;
+  }));
+  document.querySelectorAll(".k").forEach(b=>{const k=b.dataset.k,e=estado[k];b.className="k"+(k.length>1?" w":"")+(e?" "+e:"");b.disabled=acabou;b.setAttribute("aria-label",(NOME[k]||k)+(e?", "+COR[e]:""))});
+  $("end").replaceChildren(...(acabou?[botao(ganhou(j)?"Jogar de novo":"Tentar de novo",()=>{jogos[nivel]={tent:[],atual:"",nota:""};salvar();aviso("");desenhar()},"again"),
+    ...(ganhou(j)&&nivel<NIVEIS.length-1?[botao(`Ir para o ${NIVEIS[nivel+1].nome} →`,()=>mudar(nivel+1),"again")]:[])]:[]));
+}
+function mudar(i){nivel=i;salvar();desenhar();resultado()}
+
+NIVEIS.forEach((n,i)=>$("lv").append(botao(n.nome,()=>mudar(i))));
+for(const l of [[..."0123456789"],["Enter","+","-","*","/","Apagar"]]){
+  const d=document.createElement("div");d.className="kb";
+  for(const k of l){const b=botao(k,()=>tecla(k),"k");b.dataset.k=k;d.append(b)}
+  $("kb").append(d);
+}
+document.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==="Enter"&&e.target.closest("a,button"))return; // deixa o botão focado agir
+  const k={Backspace:"Apagar",Delete:"Apagar",x:"*",X:"*","×":"*","÷":"/"}[e.key]||e.key;
+  if(k==="Enter"||k==="Apagar"||/^[-0-9+*/]$/.test(k)){e.preventDefault();tecla(k)}
+});
+carregar();desenhar();resultado();
+</script>
+</body>
+</html>
