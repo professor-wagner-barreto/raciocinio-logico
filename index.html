@@ -1,81 +1,58 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-curso="logica">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jogos de Raciocínio Lógico · WBarreto</title>
 <meta name="description" content="Dois jogos de raciocínio lógico para praticar no navegador: Sonny e o Desafio Lógico-Matemático e Cálculo Escondido.">
-<style>
-  :root { --ink:#0f172a; --muted:#5b6474; --line:#e3e7ee; --bg:#f4f6fa; --dark:#0b0d12; --accent:#1d6fe0; --accent-dark:#1557b3; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
-  .wrap, footer .in { max-width:960px; margin:0 auto; }
-  header.hero { background:radial-gradient(1200px 400px at 80% -10%,#1b2a4a 0%,transparent 60%),var(--dark); color:#fff; padding:28px 20px 88px; }
-  .hero .home { display:inline-block; margin-bottom:18px; color:rgba(255,255,255,.75); font-size:.9rem; text-decoration:none; }
-  .hero .home:hover { color:#fff; text-decoration:underline; }
-  .brand { display:flex; align-items:center; gap:16px; }
-  .brand img { height:40px; width:auto; display:block; }
-  .brand span { border-left:1px solid rgba(255,255,255,.25); padding-left:16px; font-size:.9rem; color:rgba(255,255,255,.75); }
-  .hero h1 { font-size:clamp(1.9rem,4.5vw,2.8rem); line-height:1.15; margin:40px 0 12px; letter-spacing:-.01em; }
-  .hero p { max-width:620px; margin:0; color:rgba(255,255,255,.82); font-size:1.08rem; }
-  main { padding:0 20px 64px; }
-  .cards { display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); margin-top:-56px; }
-  .card { background:#fff; border-radius:16px; padding:26px; border:1px solid var(--line); box-shadow:0 10px 30px rgba(15,23,42,.08); display:flex; flex-direction:column; }
-  .tag { align-self:flex-start; font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-dark); background:#e8f0fd; padding:4px 10px; border-radius:6px; }
-  .card h2 { margin:12px 0 4px; font-size:1.35rem; line-height:1.3; }
-  .card p { margin:0 0 12px; color:var(--muted); }
-  .card ul { margin:0 0 20px; padding-left:18px; color:var(--muted); font-size:.95rem; flex:1; }
-  .meta { font-size:.85rem; color:var(--muted); margin-bottom:14px; }
-  a.btn { display:flex; align-items:center; justify-content:center; background:var(--accent); color:#fff; text-decoration:none; padding:13px 18px; border-radius:10px; font-weight:600; transition:background .15s,transform .15s; }
-  a.btn:hover { background:var(--accent-dark); transform:translateY(-1px); }
-  a.btn:focus-visible { outline:3px solid #93b8f5; outline-offset:2px; }
-  footer { border-top:1px solid var(--line); padding:24px 20px; color:var(--muted); font-size:.85rem; background:#fff; }
-  footer .in { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; }
-  footer a { color:var(--accent); }
-  .zap { display:inline-flex; align-items:center; gap:5px; white-space:nowrap; vertical-align:bottom; }
-  .zap svg { width:1.25em; height:1.25em; flex:none; }
-</style>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/padrao/base.css?v=1">
+<link rel="stylesheet" href="/padrao/pagina.css?v=1">
+<script src="/padrao/padrao.js?v=1"></script>
 </head>
 <body>
-<header class="hero">
-  <div class="wrap">
-    <a class="home" href="../">← Página inicial</a>
-    <div class="brand"><img src="img/logo-wbarreto-compacto-branco.svg" alt="WBarreto"><span>Raciocínio Lógico</span></div>
-    <h1>Escolha o jogo</h1>
+<header class="wb-top"><div class="wb-top-in">
+  <a class="wb-marca" href="/"><img src="img/logo-wbarreto-compacto-branco.svg" alt="WBarreto · Prof. Wagner Barreto"></a>
+  <a class="wb-volta" href="/">← Página inicial</a>
+  <div class="wb-ajustes" data-ajustes></div>
+</div></header>
+<div class="abre"><div class="larg">
+  <div class="abre-txt">
+    <h1>Jogos de Raciocínio Lógico</h1>
     <p>Os dois funcionam direto no navegador, no computador ou no celular, e corrigem na hora.</p>
   </div>
-</header>
-<main>
-  <div class="wrap">
-    <div class="cards">
-      <article class="card">
-        <span class="tag">Jogo 1</span>
-        <h2>Sonny e o Desafio Lógico-Matemático</h2>
-        <p>Ajude o robô Sonny a resolver problemas do dia a dia de uma loja.</p>
-        <ul>
-          <li>Proposições, quantificadores e conectivos</li>
-          <li>Implicações, negações e equivalências</li>
-          <li>Operações básicas, frações e decimais</li>
-        </ul>
-        <div class="meta">5 capítulos · 30 fases, com a teoria de cada uma</div>
-        <a class="btn" href="sonny/">Jogar com o Sonny →</a>
-      </article>
-      <article class="card">
-        <span class="tag">Jogo 2</span>
-        <h2>Cálculo Escondido</h2>
-        <p>Você sabe o resultado. Descubra qual é a conta, seguindo as pistas de cores.</p>
-        <ul>
-          <li>Fácil: conta de 5 espaços</li>
-          <li>Normal: conta de 6 espaços</li>
-          <li>Difícil: conta de 8 espaços</li>
-        </ul>
-        <div class="meta">3 níveis · 6 tentativas em cada um</div>
-        <a class="btn" href="calculo/">Jogar o Cálculo Escondido →</a>
-      </article>
-    </div>
+  <img class="fig" src="/padrao/logica.svg" alt="" width="380" height="200">
+</div></div>
+<main><div class="larg">
+  <div class="licoes">
+    <article class="licao">
+      <h2>Sonny e o Desafio Lógico-Matemático</h2><p>Ajude o robô Sonny a resolver problemas do dia a dia de uma loja.</p>
+      <ul>
+        <li>Proposições, quantificadores e conectivos</li>
+        <li>Implicações, negações e equivalências</li>
+        <li>Operações básicas, frações e decimais</li>
+      </ul>
+      <p class="qtd">5 capítulos e 30 fases, com a teoria de cada uma</p>
+      <div data-barra></div>
+      <a class="bt" href="sonny/">Jogar com o Sonny</a>
+    </article>
+    <article class="licao">
+      <h2>Cálculo Escondido</h2><p>Você sabe o resultado. Descubra qual é a conta, seguindo as pistas de cores.</p>
+      <ul>
+        <li>Fácil: conta de 5 espaços</li>
+        <li>Normal: conta de 6 espaços</li>
+        <li>Difícil: conta de 8 espaços</li>
+      </ul>
+      <p class="qtd">3 níveis, com 6 tentativas em cada um</p>
+      <div data-barra></div>
+      <a class="bt" href="calculo/">Jogar o Cálculo Escondido</a>
+    </article>
   </div>
-</main>
-<footer><div class="in"><span>WBarreto · Raciocínio Lógico<br><small>Prof. Wagner Barreto, mestre em Propriedade Intelectual e Transferência de Tecnologia para a Inovação<br>Contato: <a class="zap" href="https://wa.me/5544999782969" target="_blank" rel="noopener" title="Conversar no WhatsApp" aria-label="Conversar no WhatsApp: (44) 99978-2969"><svg viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>(44) 99978-2969</a></small></span><a href="../">← Página inicial</a></div></footer>
+</div></main>
+<footer class="wb-rodape"><div class="wb-rodape-in">
+  <p>WBarreto · Raciocínio Lógico<br>Prof. Wagner Barreto, mestre em Propriedade Intelectual e Transferência de Tecnologia para a Inovação</p>
+  <p>Dúvidas? Fale com o professor: <a class="wb-zap" href="https://wa.me/5544999782969" target="_blank" rel="noopener" title="Conversar no WhatsApp" aria-label="Conversar no WhatsApp: (44) 99978-2969"><img src="/padrao/whatsapp.svg" alt="">(44) 99978-2969</a></p>
+  <p><a href="/">← Página inicial</a></p>
+</div></footer>
 </body>
 </html>
